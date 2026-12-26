@@ -1,0 +1,317 @@
+name: FaithApps
+options:
+  bundleIdPrefix: com.faithapps
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  groupSortPosition: top
+  developmentLanguage: en
+
+knownRegions:
+  - en
+  - es
+  - pt-BR
+  - fr
+  - ko
+  - de
+  - it
+  - pl
+  - fil
+  - ru
+  - uk
+  - nl
+  - ro
+  - sw
+  - zh-Hans
+  - ar
+  - id
+  - tr
+  - ur
+  - ms
+  - bn
+  - fa
+  - hi
+  - te
+  - ta
+  - gu
+  - Base
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: false
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: false
+    ENABLE_USER_SCRIPT_SANDBOXING: false
+
+packages:
+  FaithCore:
+    path: Packages/FaithCore
+
+targets:
+  Selah:
+    type: application
+    platform: iOS
+    sources:
+      - path: Apps/Selah/Selah
+    dependencies:
+      - package: FaithCore
+        product: FaithCore
+      - target: SelahWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.faithapps.selah
+        PRODUCT_NAME: Selah
+        INFOPLIST_FILE: Apps/Selah/Selah/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Apps/Selah/Selah/Selah.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: false
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+    scheme:
+      storeKitConfiguration: StoreKit/Selah.storekit
+    info:
+      path: Apps/Selah/Selah/Info.plist
+      properties:
+        CFBundleDisplayName: Selah
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSFamilyControlsUsageDescription: Selah uses Screen Time to lock distracting apps until you complete today's prayer and devotion.
+        ITSAppUsesNonExemptEncryption: false
+
+  SelahWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Apps/Selah/SelahWidgets
+    dependencies:
+      - package: FaithCore
+        product: FaithCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.faithapps.selah.widgets
+        PRODUCT_NAME: SelahWidgets
+        INFOPLIST_FILE: Apps/Selah/SelahWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Apps/Selah/SelahWidgets/SelahWidgets.entitlements
+        GENERATE_INFOPLIST_FILE: false
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+        SKIP_INSTALL: true
+        APPLICATION_EXTENSION_API_ONLY: true
+    info:
+      path: Apps/Selah/SelahWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Selah Widgets
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  NoorLock:
+    type: application
+    platform: iOS
+    sources:
+      - path: Apps/NoorLock/NoorLock
+    dependencies:
+      - package: FaithCore
+        product: FaithCore
+      - target: NoorLockWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.faithapps.noorlock
+        PRODUCT_NAME: NoorLock
+        INFOPLIST_FILE: Apps/NoorLock/NoorLock/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Apps/NoorLock/NoorLock/NoorLock.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: false
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+    scheme:
+      storeKitConfiguration: StoreKit/NoorLock.storekit
+    info:
+      path: Apps/NoorLock/NoorLock/Info.plist
+      properties:
+        CFBundleDisplayName: NoorLock
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSFamilyControlsUsageDescription: NoorLock uses Screen Time to pause distracting apps during salah windows or until today's prayer and dhikr check-in is complete.
+        NSLocationWhenInUseUsageDescription: NoorLock can use your location to calculate accurate salah times. You can also set coordinates manually in Settings.
+        ITSAppUsesNonExemptEncryption: false
+
+  NoorLockWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Apps/NoorLock/NoorLockWidgets
+    dependencies:
+      - package: FaithCore
+        product: FaithCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.faithapps.noorlock.widgets
+        PRODUCT_NAME: NoorLockWidgets
+        INFOPLIST_FILE: Apps/NoorLock/NoorLockWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Apps/NoorLock/NoorLockWidgets/NoorLockWidgets.entitlements
+        GENERATE_INFOPLIST_FILE: false
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+        SKIP_INSTALL: true
+        APPLICATION_EXTENSION_API_ONLY: true
+    info:
+      path: Apps/NoorLock/NoorLockWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: NoorLock Widgets
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  Sankalp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Apps/Sankalp/Sankalp
+    dependencies:
+      - package: FaithCore
+        product: FaithCore
+      - target: SankalpWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.faithapps.sankalp
+        PRODUCT_NAME: Sankalp
+        INFOPLIST_FILE: Apps/Sankalp/Sankalp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Apps/Sankalp/Sankalp/Sankalp.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: false
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+    scheme:
+      storeKitConfiguration: StoreKit/Sankalp.storekit
+    info:
+      path: Apps/Sankalp/Sankalp/Info.plist
+      properties:
+        CFBundleDisplayName: Sankalp
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSFamilyControlsUsageDescription: Sankalp uses Screen Time to lock distracting apps until you complete today's mantra chant or reflection.
+        ITSAppUsesNonExemptEncryption: false
+
+  FaithCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Packages/FaithCore/Tests/FaithCoreTests
+    dependencies:
+      - package: FaithCore
+        product: FaithCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.faithapps.FaithCoreTests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_HOST: ""
+        BUNDLE_LOADER: ""
+
+  SankalpWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Apps/Sankalp/SankalpWidgets
+    dependencies:
+      - package: FaithCore
+        product: FaithCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.faithapps.sankalp.widgets
+        PRODUCT_NAME: SankalpWidgets
+        INFOPLIST_FILE: Apps/Sankalp/SankalpWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Apps/Sankalp/SankalpWidgets/SankalpWidgets.entitlements
+        GENERATE_INFOPLIST_FILE: false
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0.0
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+        SKIP_INSTALL: true
+        APPLICATION_EXTENSION_API_ONLY: true
+    info:
+      path: Apps/Sankalp/SankalpWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Sankalp Widgets
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+schemes:
+  FaithCore:
+    build:
+      targets:
+        FaithCoreTests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - FaithCoreTests
+  Selah:
+    build:
+      targets:
+        Selah: all
+        SelahWidgets: all
+    run:
+      config: Debug
+      storeKitConfiguration: StoreKit/Selah.storekit
+  NoorLock:
+    build:
+      targets:
+        NoorLock: all
+        NoorLockWidgets: all
+    run:
+      config: Debug
+      storeKitConfiguration: StoreKit/NoorLock.storekit
+  Sankalp:
+    build:
+      targets:
+        Sankalp: all
+        SankalpWidgets: all
+    run:
+      config: Debug
+      storeKitConfiguration: StoreKit/Sankalp.storekit

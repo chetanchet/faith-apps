@@ -1,0 +1,73 @@
+{
+  "identifier": "Sankalp",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "sankalp_premium",
+      "localizations": [],
+      "name": "Sankalp Premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "sankalp_premium_1",
+          "introductoryOffer": {
+            "internalID": "sankalp_premium_1_trial",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "Weekly access to blocking, widgets, and the full library.",
+              "displayName": "Weekly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.faithapps.sankalp.weekly",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "Sankalp Premium Weekly",
+          "subscriptionGroupID": "sankalp_premium",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "29.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "sankalp_premium_2",
+          "introductoryOffer": {
+            "internalID": "sankalp_premium_2_trial",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "description": "Annual access to blocking, widgets, and the full library.",
+              "displayName": "Annual",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.faithapps.sankalp.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Sankalp Premium Annual",
+          "subscriptionGroupID": "sankalp_premium",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

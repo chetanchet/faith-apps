@@ -1,0 +1,62 @@
+name: iOS Build
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+
+jobs:
+  build:
+    name: Generate and build iOS schemes
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build Selah
+        run: |
+          xcodebuild \
+            -project FaithApps.xcodeproj \
+            -scheme Selah \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Build NoorLock
+        run: |
+          xcodebuild \
+            -project FaithApps.xcodeproj \
+            -scheme NoorLock \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Build Sankalp
+        run: |
+          xcodebuild \
+            -project FaithApps.xcodeproj \
+            -scheme Sankalp \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Run FaithCore tests
+        run: |
+          xcodebuild \
+            -project FaithApps.xcodeproj \
+            -scheme FaithCore \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            test
